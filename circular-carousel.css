@@ -1,0 +1,129 @@
+/* Circular carousel (see circular-carousel.js).
+   The ring is drawn with CSS 3D transforms: camera > ring > card > tile.
+   Elements inside that chain must not get overflow, opacity, filter or
+   mask, because those flatten the 3D scene. */
+
+.circular-carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    outline: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: pan-y;
+}
+
+.circular-carousel[data-axis="x"] {
+    touch-action: pan-x;
+}
+
+.circular-carousel[data-draggable] {
+    cursor: grab;
+}
+
+.circular-carousel:focus-visible {
+    outline: 2px solid #40c9ff;
+    outline-offset: -2px;
+    border-radius: 14px;
+}
+
+.circular-carousel__view {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    overflow: clip;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.circular-carousel[data-ready] .circular-carousel__view {
+    opacity: 1;
+}
+
+.circular-carousel__stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+}
+
+.circular-carousel__camera,
+.circular-carousel__ring,
+.circular-carousel__card {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+}
+
+/* Cards keep the page's own classes (e.g. .item), so undo anything that would hide
+   or flatten them, such as an old styles.css still cached right after a deploy. */
+.circular-carousel__card {
+    display: block;
+    overflow: visible;
+    transition: none;
+    cursor: inherit;
+    -webkit-user-drag: none;
+}
+
+.circular-carousel__card[data-active] {
+    cursor: pointer;
+}
+
+.circular-carousel[data-dragging],
+.circular-carousel[data-dragging] .circular-carousel__card {
+    cursor: grabbing;
+}
+
+.circular-carousel__tile {
+    position: absolute;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.circular-carousel__frame {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--cc-card-bg, #111111);
+}
+
+.circular-carousel__photo {
+    position: absolute;
+    max-width: none;
+    object-fit: var(--cc-object-fit, cover);
+    pointer-events: none;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+.circular-carousel__inner,
+.circular-carousel__shade {
+    position: absolute;
+    inset: 0;
+    background: var(--cc-fade, #000000);
+    pointer-events: none;
+}
+
+/* back faces, seen through the inside of the ring */
+.circular-carousel__inner {
+    opacity: var(--cc-inner, 0.6);
+}
+
+/* darkens cards as they turn away */
+.circular-carousel__shade {
+    opacity: var(--cc-depth, 0);
+}
+
+.circular-carousel__live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

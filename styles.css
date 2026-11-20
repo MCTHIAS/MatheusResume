@@ -258,47 +258,35 @@ iframe {
     margin-top: 2rem;
 }
 
+/* Box of the 3D posts carousel (circular-carousel.css); the ring scales itself to fit inside */
 .logos {
     position: relative;
-    width: 100vw;
-    height: 720px;
-    max-height: 60vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    width: 100%;
+    height: clamp(340px, 46vw, 480px);
     margin-bottom: 1.5rem;
 }
 
-.logos-slide {
-    width: 100%;
+/* Fallback until circular-carousel.js runs (or without JS): a plain scrolling strip */
+.logos-slide:not(.circular-carousel) {
+    display: flex;
+    gap: 1rem;
     height: 100%;
-    position: relative;
+    padding: 0 var(--side-padding);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
 }
 
-.item {
-    position: absolute;
-    width: 550px;
-    max-width: 70vw;
-    height: 720px;
-    max-height: 60vh;
+.logos-slide:not(.circular-carousel) .item {
+    flex: 0 0 auto;
+    height: 100%;
+    scroll-snap-align: center;
+}
+
+.logos-slide:not(.circular-carousel) .item img {
+    width: auto;
+    max-width: none;
+    height: 100%;
     border-radius: 10px;
-    background-color: #1e1e1e;
-    transition: 0.5s;
-    left: 50%;
-    top: 0;
-    transform: translateX(-50%);
-    z-index: 1;
-    overflow: hidden;
-    display: block;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-}
-
-.item img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    display: block;
 }
 
 .about-me {
@@ -1063,13 +1051,6 @@ iframe {
     justify-content: center;
     align-items: center;
     margin-bottom: 4rem;
-}
-
-.carousel-controls .button-3d[disabled],
-.carousel-controls .button-3d.disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-    pointer-events: none;
 }
 
 .button-3d {
