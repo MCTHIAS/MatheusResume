@@ -111,6 +111,7 @@ iframe {
     position: relative;
     margin-top: 1.5rem;
     width: fit-content;
+    min-height: 44px;
     height: 2.5rem;
     display: flex;
     align-items: center;
@@ -122,17 +123,24 @@ iframe {
     position: relative;
     display: inline-flex;
     justify-content: center;
-    width: 100%;
-    height: 100%;
     align-items: center;
-    background: transparent;
-    z-index: 1;
+    min-width: 44px;
+    min-height: 44px;
     width: 2rem;
+    height: 100%;
+    color: #0e718a;
+    background: transparent;
+    border-radius: 8px;
+    z-index: 1;
+    transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.profiles img {
-    display: inline-flex;
-    height: 100%;
+.profiles img,
+.profiles svg {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
     background: transparent;
 }
 
@@ -140,15 +148,35 @@ iframe {
     content: '';
     position: absolute;
     width: 0;
-    height: 100%;
+    height: 1.8rem;
     background: white;
     z-index: -1;
-    transition: .5s;
-    border-radius: 35px;
+    transition: width 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    border-radius: 0.45rem;
 }
 
-.profiles a:hover::before {
-    width: 80%;
+@media (hover: hover) and (pointer: fine) {
+    .profiles a:hover {
+        transform: translateY(-1px);
+    }
+
+    .profiles a:hover::before {
+        width: 1.8rem;
+    }
+}
+
+.profiles a:active {
+    transform: translateY(1px) scale(0.985);
+    transition-duration: 90ms;
+}
+
+.profiles a:focus-visible {
+    outline: 2px solid #40c9ff;
+    outline-offset: 3px;
+}
+
+.profiles a:focus-visible::before {
+    width: 1.8rem;
 }
 
 .img-hover {
@@ -457,6 +485,19 @@ iframe {
     gap: 1rem;
     flex-wrap: wrap;
     justify-content: center;
+}
+
+.info .links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.info .links a:focus-visible {
+    outline: 2px solid #40c9ff;
+    outline-offset: 3px;
 }
 
 .links a {
@@ -821,8 +862,23 @@ iframe {
 
 .contacts-links {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1rem;
     margin-bottom: 3.5rem;
+}
+
+.contacts-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.contacts-links a:focus-visible {
+    outline: 2px solid #40c9ff;
+    outline-offset: 3px;
 }
 
 .contact-card .btn {
@@ -1137,5 +1193,22 @@ iframe {
     .carousel-controls {
         display: flex;
         justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profiles a,
+    .profiles a::before,
+    .info .links a,
+    .contacts-links a {
+        transition: none;
+    }
+
+    .profiles a:hover,
+    .profiles a:active,
+    .info .links a:active,
+    .contacts-links a:active {
+        transform: none;
+        scale: none;
     }
 }
